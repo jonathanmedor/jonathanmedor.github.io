@@ -40,7 +40,7 @@ Then visit `http://localhost:8000`.
    git push -u origin main
    ```
 3. In GitHub, open **Settings → Pages**, verify **Source** is set to **Deploy from a branch** (`main` / `/ (root)`), and save.
-4. Your site will go live at **`https://jonathanmedor.github.io/`**.
+4. Your site will go live at **`https://jonathanmedor.org/`** (configured via `CNAME`).
 
 ## License
 
