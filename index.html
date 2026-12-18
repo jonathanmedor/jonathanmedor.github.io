@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jonathan Médor — Cybersecurity, GRC &amp; Systems Thinking</title>
+  <meta name="description" content="Jonathan Médor — IT Systems &amp; Network Specialist, Cybersecurity Analyst, and GRC Practitioner based in New York. Breaking complex systems down for what they are." />
+  <meta property="og:title" content="Jonathan Médor — Cybersecurity, GRC &amp; Systems Thinking" />
+  <meta property="og:description" content="I have soft hands because my calluses are in my brain. Exploring Jonathan Médor's mindset, cybersecurity &amp; GRC projects, and ThoroFair." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jonathanmedor.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Typography with clean system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Bokeh & Subtle Octagonal Pattern Layer -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="pattern-grid"></div>
+    <div class="bokeh bokeh-1"></div>
+    <div class="bokeh bokeh-2"></div>
+    <div class="bokeh bokeh-3"></div>
+    <div class="rule-of-thirds-guides">
+      <span class="rot-v rot-v-1"></span>
+      <span class="rot-v rot-v-2"></span>
+    </div>
+  </div>
+
+  <!-- Minimal Floating Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Jonathan Médor Home">
+        <span class="brand-oct" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <polygon class="oct-outer" points="11.5,2 24.5,2 34,11.5 34,24.5 24.5,34 11.5,34 2,24.5 2,11.5" stroke="currentColor" stroke-width="1.4" />
+            <polygon class="oct-inner" points="13.5,8 22.5,8 28,13.5 28,22.5 22.5,28 13.5,28 8,22.5 8,13.5" stroke="var(--accent)" stroke-width="1" stroke-opacity="0.75" />
+          </svg>
+        </span>
+        <span class="brand-name">Jonathan Médor</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#mindset">Mindset</a>
+        <a href="#work">Work</a>
+        <a href="#thorofair">ThoroFair</a>
+        <a href="#influences">Off the Clock</a>
+        <a href="#connect">Connect</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="#mindset">Mindset</a>
+    <a href="#work">Work</a>
+    <a href="#thorofair">ThoroFair</a>
+    <a href="#influences">Off the Clock</a>
+    <a href="#connect">Connect</a>
+  </div>
+
+  <main>
+    <!-- HERO: Rule-of-Thirds 2/3 Editorial Copy + 1/3 Kinetic Octagonal Fibonacci Mechanism -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            New York, NY <span class="sep">/</span> IT Systems, Cybersecurity &amp; GRC
+          </p>
+
+          <h1 class="hero-title">
+            Breaking complex systems down<br />
+            <span class="serif-italic">for what they really are.</span>
+          </h1>
+
+          <blockquote class="signature-line">
+            “I have soft hands because my calluses are in my brain.”
+          </blockquote>
+
+          <p class="hero-lead">
+            I bridge enterprise network operations, systems administration, and cybersecurity governance—turning dense risk frameworks, raw telemetry, and infrastructure into clear, repeatable architecture that anyone in the room can understand.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#mindset" class="btn btn-primary">How I Think</a>
+            <a href="#work" class="btn btn-ghost">Selected Work</a>
+            <a href="https://github.com/jonathanmedor" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/jonathan-medor" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <!-- 1/3 Kinetic Octagonal Fibonacci Mechanism -->
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="kinetic-frame" id="kineticFrame">
+            <div class="viewfinder-corner vf-tl"></div>
+            <div class="viewfinder-corner vf-tr"></div>
+            <div class="viewfinder-corner vf-bl"></div>
+            <div class="viewfinder-corner vf-br"></div>
+
+            <svg class="oct-mechanism" id="octMechanism" viewBox="0 0 360 360" fill="none">
+              <defs>
+                <linearGradient id="octGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.85" />
+                  <stop offset="50%" stop-color="var(--accent-2)" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="var(--accent-3)" stop-opacity="0.85" />
+                </linearGradient>
+                <linearGradient id="octGradB" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="var(--text-primary)" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.15" />
+                </linearGradient>
+                <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Subtle Fibonacci Golden Spiral Curve -->
+              <path class="fib-arc" d="M 180 180 m -144 0 a 144 144 0 0 1 144 -144 a 89 89 0 0 1 89 89 a 55 55 0 0 1 -55 55 a 34 34 0 0 1 -34 -34 a 21 21 0 0 1 21 -21 a 13 13 0 0 1 13 13" stroke="url(#octGradA)" stroke-width="1" stroke-dasharray="3 5" opacity="0.55" />
+
+              <!-- Concentric Octagons scaled by Fibonacci radii (144, 89, 55, 34, 21) -->
+              <g class="ring ring-144" data-speed="0.18">
+                <polygon points="120.4,36 239.6,36 324,120.4 324,239.6 239.6,324 120.4,324 36,239.6 36,120.4" stroke="url(#octGradB)" stroke-width="1" />
+                <circle cx="180" cy="36" r="2.2" fill="var(--accent)" />
+                <circle cx="180" cy="324" r="2.2" fill="var(--accent-3)" />
+              </g>
+
+              <g class="ring ring-89" data-speed="-0.32">
+                <polygon points="143.1,91 216.9,91 269,143.1 269,216.9 216.9,269 143.1,269 91,216.9 91,143.1" stroke="url(#octGradA)" stroke-width="1.25" filter="url(#softGlow)" />
+                <circle cx="269" cy="180" r="2.4" fill="var(--accent-2)" />
+              </g>
+
+              <g class="ring ring-55" data-speed="0.55">
+                <polygon points="157.2,125 202.8,125 235,157.2 235,202.8 202.8,235 157.2,235 125,202.8 125,157.2" stroke="var(--text-primary)" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="6 4" />
+              </g>
+
+              <g class="ring ring-34" data-speed="-0.85">
+                <polygon points="165.9,146 194.1,146 214,165.9 214,194.1 194.1,214 165.9,214 146,194.1 146,165.9" stroke="var(--accent)" stroke-width="1.2" />
+              </g>
+
+              <g class="ring ring-21" data-speed="1.15">
+                <polygon points="171.3,159 188.7,159 201,171.3 201,188.7 188.7,201 171.3,201 159,188.7 159,171.3" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-width="1" />
+              </g>
+
+              <!-- Center aperture reticle -->
+              <line x1="180" y1="168" x2="180" y2="192" stroke="var(--text-primary)" stroke-opacity="0.35" stroke-width="0.8" />
+              <line x1="168" y1="180" x2="192" y2="180" stroke="var(--text-primary)" stroke-opacity="0.35" stroke-width="0.8" />
+              <circle cx="180" cy="180" r="3" fill="var(--text-primary)" />
+            </svg>
+
+            <div class="kinetic-caption">
+              <span>FIB 13 · 21 · 34 · 55 · 89</span>
+              <span>8-SIDED EQUILIBRIUM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTANGIBLES & HOW I OPERATE (Core of the Site) -->
+    <section class="section" id="mindset">
+      <div class="container">
+        <div class="section-split reveal">
+          <div class="split-label">
+            <span class="section-index">01</span>
+            <h2>The Intangibles</h2>
+            <p class="section-sub">
+              Tools change every few years. What endures is how you dissect a problem, carry yourself when stakes rise, and explain what matters to the people who need to hear it.
+            </p>
+          </div>
+
+          <div class="principles-list">
+            <article class="principle-card reveal">
+              <div class="principle-head">
+                <span class="oct-badge" aria-hidden="true">01</span>
+                <h3>If I Think It, It Can Be Done</h3>
+              </div>
+              <p class="principle-quote">“Nothing is impossible. If it can be done, it must be done.”</p>
+              <p class="principle-body">
+                I approach technical and organizational challenges with a genuine can-do posture. Constraints aren’t dead ends—they’re specifications. Whether automating an audit workflow from scratch or untangling a legacy network, I start from the assumption that a clean solution exists and work until it’s standing.
+              </p>
+            </article>
+
+            <article class="principle-card reveal">
+              <div class="principle-head">
+                <span class="oct-badge" aria-hidden="true">02</span>
+                <h3>Break Things Down for What They Are</h3>
+              </div>
+              <p class="principle-body">
+                Most complexity is just unexamined layers stacked on top of each other. I strip problems down to first principles—identifying the real moving parts, separating signal from noise, and mapping how identity, traffic, controls, and risk actually interact underneath the labels.
+              </p>
+            </article>
+
+            <article class="principle-card reveal">
+              <div class="principle-head">
+                <span class="oct-badge" aria-hidden="true">03</span>
+                <h3>Open Knowledge for Unlikely Audiences</h3>
+              </div>
+              <p class="principle-body">
+                I believe information should be free and accessible to the masses—not locked behind gatekeeping or impenetrable jargon. One of my favorite parts of this field is translating dense cybersecurity, compliance, and infrastructure concepts into plain, memorable ideas that click for non-technical stakeholders and newcomers alike.
+              </p>
+            </article>
+
+            <article class="principle-card reveal">
+              <div class="principle-head">
+                <span class="oct-badge" aria-hidden="true">04</span>
+                <h3>A Steady Poker Face</h3>
+              </div>
+              <p class="principle-body">
+                I’ve been told time and again that I have a great poker face. In high-pressure environments—incident triage, tense audit reviews, or ambiguous architecture decisions—composure is a force multiplier. Staying calm keeps the signal clear and lets the team focus on facts over panic.
+              </p>
+            </article>
+
+            <article class="principle-card reveal">
+              <div class="principle-head">
+                <span class="oct-badge" aria-hidden="true">05</span>
+                <h3>Mental Endurance &amp; Craft</h3>
+              </div>
+              <p class="principle-body">
+                The real wear and tear of good engineering happens in the mind: anticipating edge cases, documenting cleanly so the next person isn’t left guessing, and building zero-dependency, audit-ready systems that hold up under scrutiny.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Compact Domain Translation Strip -->
+        <div class="domains-strip reveal" aria-label="Core professional domains">
+          <div class="domain-item">
+            <h4>Governance, Risk &amp; Compliance</h4>
+            <p>NIST CSF 2.0 · NIST SP 800-53 · ISO/IEC 27001 · CIS Controls v8 · SOX ITGC · SOC 2 · RMF</p>
+          </div>
+          <div class="domain-item">
+            <h4>Networking &amp; Infrastructure</h4>
+            <p>TCP/IP · VLANs &amp; Segmentation · Firewalls &amp; ACLs · Active Directory · Windows Server · Linux</p>
+          </div>
+          <div class="domain-item">
+            <h4>Telemetry &amp; Automation</h4>
+            <p>SIEM &amp; Syslog · Detection Engineering · MITRE ATT&amp;CK · SCADA/ICS (IEC 62443) · Python · PowerShell · Bash</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SELECTED WORK (5 Live Portfolio Repos) -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <span class="section-index">02</span>
+            <h2>Selected Work</h2>
+            <p class="section-sub">
+              Open-source, zero-dependency tools and lab architectures built to turn governance and security operations into repeatable, transparent code.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by focus area">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (5)</button>
+            <button type="button" class="filter-btn" data-filter="grc" role="tab" aria-selected="false">GRC &amp; Audit</button>
+            <button type="button" class="filter-btn" data-filter="telemetry" role="tab" aria-selected="false">Telemetry</button>
+            <button type="button" class="filter-btn" data-filter="network" role="tab" aria-selected="false">Network &amp; OT</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- 01 -->
+          <article class="project-card reveal" data-category="grc">
+            <div class="project-top">
+              <span class="project-num">01 / GRC · IAM</span>
+              <a href="https://github.com/jonathanmedor/grc-access-auditor" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View grc-access-auditor on GitHub">
+                GitHub ↗
+              </a>
+            </div>
+            <h3>
+              <a href="https://github.com/jonathanmedor/grc-access-auditor" target="_blank" rel="noopener noreferrer">
+                grc-access-auditor
+              </a>
+            </h3>
+            <p>
+              Zero-dependency Python CLI automating User Access Reviews (UAR) and Segregation of Duties (SoD) audits by reconciling HR rosters against IAM exports and a configurable conflict matrix, with HTML, Markdown, CSV, and JSON reports.
+            </p>
+            <ul class="tag-list">
+              <li>Python</li>
+              <li>SOX ITGC</li>
+              <li>NIST 800-53</li>
+              <li>ISO 27001</li>
+              <li>SOC 2</li>
+            </ul>
+          </article>
+
+          <!-- 02 -->
+          <article class="project-card reveal" data-category="grc">
+            <div class="project-top">
+              <span class="project-num">02 / GRC · RISK</span>
+              <a href="https://github.com/jonathanmedor/GRC-NIST-Control-Audit-Framework" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View GRC-NIST-Control-Audit-Framework on GitHub">
+                GitHub ↗
+              </a>
+            </div>
+            <h3>
+              <a href="https://github.com/jonathanmedor/GRC-NIST-Control-Audit-Framework" target="_blank" rel="noopener noreferrer">
+                GRC-NIST-Control-Audit-Framework
+              </a>
+            </h3>
+            <p>
+              Compliance assessment, quantitative risk-scoring, and POA&amp;M remediation engine mapping 24 baseline enterprise controls across NIST CSF 2.0, CIS Controls v8, NIST SP 800-53, and ISO 27001 with automated evidence-integrity checks.
+            </p>
+            <ul class="tag-list">
+              <li>Python</li>
+              <li>NIST CSF 2.0</li>
+              <li>CIS v8</li>
+              <li>POA&amp;M</li>
+            </ul>
+          </article>
+
+          <!-- 03 -->
+          <article class="project-card reveal" data-category="telemetry">
+            <div class="project-top">
+              <span class="project-num">03 / SIEM · DETECTION</span>
+              <a href="https://github.com/jonathanmedor/SIEM-Log-Telemetry-Pipeline" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View SIEM-Log-Telemetry-Pipeline on GitHub">
+                GitHub ↗
+              </a>
+            </div>
+            <h3>
+              <a href="https://github.com/jonathanmedor/SIEM-Log-Telemetry-Pipeline" target="_blank" rel="noopener noreferrer">
+                SIEM-Log-Telemetry-Pipeline
+              </a>
+            </h3>
+            <p>
+              Telemetry ingestion, normalization, and rule-based detection pipeline for RFC 3164/5424 Syslog and Windows Security Events—supporting sliding-window thresholds, compromise correlation, and MITRE ATT&amp;CK mapped dashboards and JSONL streams.
+            </p>
+            <ul class="tag-list">
+              <li>Python</li>
+              <li>Syslog</li>
+              <li>MITRE ATT&amp;CK</li>
+              <li>ECS JSONL</li>
+            </ul>
+          </article>
+
+          <!-- 04 -->
+          <article class="project-card reveal" data-category="network">
+            <div class="project-top">
+              <span class="project-num">04 / NETWORK · HARDENING</span>
+              <a href="https://github.com/jonathanmedor/Network-Auditor-Toolkit" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Network-Auditor-Toolkit on GitHub">
+                GitHub ↗
+              </a>
+            </div>
+            <h3>
+              <a href="https://github.com/jonathanmedor/Network-Auditor-Toolkit" target="_blank" rel="noopener noreferrer">
+                Network-Auditor-Toolkit
+              </a>
+            </h3>
+            <p>
+              Read-only-by-default PowerShell and Bash utilities auditing Windows and Linux endpoints, reconciling Nmap XML scans against a shared JSON port and zone baseline, and surfacing rogue hosts and policy drift.
+            </p>
+            <ul class="tag-list">
+              <li>PowerShell</li>
+              <li>Bash</li>
+              <li>Nmap</li>
+              <li>CIS v8</li>
+            </ul>
+          </article>
+
+          <!-- 05 -->
+          <article class="project-card project-card-wide reveal" data-category="network">
+            <div class="project-top">
+              <span class="project-num">05 / OT · ICS ARCHITECTURE</span>
+              <a href="https://github.com/jonathanmedor/ICS-SCADA-Defense-In-Depth-Lab" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ICS-SCADA-Defense-In-Depth-Lab on GitHub">
+                GitHub ↗
+              </a>
+            </div>
+            <h3>
+              <a href="https://github.com/jonathanmedor/ICS-SCADA-Defense-In-Depth-Lab" target="_blank" rel="noopener noreferrer">
+                ICS-SCADA-Defense-In-Depth-Lab
+              </a>
+            </h3>
+            <p>
+              Purdue Model (Levels 0–5 + Level 3.5 IDMZ) segmentation blueprints, default-deny IT/IDMZ/OT <code>nftables</code> firewall ACL matrices, MITRE ATT&amp;CK for ICS threat models, and lab verification checklists aligned with IEC 62443 and NIST SP 800-82 Rev. 3.
+            </p>
+            <ul class="tag-list">
+              <li>Purdue Model</li>
+              <li>IEC 62443</li>
+              <li>NIST 800-82</li>
+              <li>nftables</li>
+              <li>ATT&amp;CK for ICS</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THOROFAIR (Incubating Umbrella & Long-Term Vision) -->
+    <section class="section" id="thorofair">
+      <div class="container">
+        <div class="thorofair-card reveal">
+          <div class="thorofair-grid">
+            <div class="thorofair-badge-col">
+              <div class="thorofair-emblem" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="64" height="64" fill="none">
+                  <polygon points="25,4 55,4 76,25 76,55 55,76 25,76 4,55 4,25" stroke="url(#octGradA)" stroke-width="1.5" />
+                  <polygon points="30,16 50,16 64,30 64,50 50,64 30,64 16,50 16,30" stroke="var(--text-primary)" stroke-opacity="0.3" stroke-width="1" />
+                  <text x="40" y="45" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="1.5" fill="var(--text-primary)">TF</text>
+                </svg>
+              </div>
+              <span class="pill-label">Venture Umbrella · Early Stage</span>
+            </div>
+
+            <div class="thorofair-content">
+              <span class="section-index">03</span>
+              <h2>ThoroFair</h2>
+              <p class="thorofair-lead">
+                An independent umbrella where my best ideas live today—and the seed of something much larger tomorrow.
+              </p>
+              <p class="thorofair-body">
+                Right now, ThoroFair is an experimental GitHub organization and holding space for original concepts across software, infrastructure, and beyond. Long term, the vision is deliberately ambitious: to grow it from a personal incubator into a multi-industry entity with teams building across disciplines. It’s still day zero—and that’s the best part.
+              </p>
+              <div class="thorofair-actions">
+                <a href="https://github.com/ThoroFair" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Explore ThoroFair on GitHub ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: OFF THE CLOCK (Intentionally Compact — <=15% of Page Content) -->
+    <section class="section section-compact" id="influences">
+      <div class="container">
+        <div class="influences-wrap reveal">
+          <div class="influences-head">
+            <span class="section-index">04</span>
+            <h2>Off the Clock</h2>
+            <p>A brief look at the tactile crafts and personal influences that sharpen my eye and keep me grounded.</p>
+          </div>
+
+          <div class="influences-thirds">
+            <div class="influence-col">
+              <span class="influence-kicker">Light &amp; Sound</span>
+              <p>Analogue photography, DJing, and constantly discovering new music.</p>
+            </div>
+            <div class="influence-col">
+              <span class="influence-kicker">Making &amp; Curiosity</span>
+              <p>Woodworking, 3D printing, soldering boards, and always learning something new.</p>
+            </div>
+            <div class="influence-col">
+              <span class="influence-kicker">Home Base</span>
+              <p>Family game nights and drawing everyday inspiration from my family.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER / CONNECT -->
+  <footer class="site-footer" id="connect">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="section-index">05</span>
+        <h2>Let’s Connect</h2>
+        <p>Open to conversations on cybersecurity, GRC engineering, infrastructure architecture, and ambitious ideas.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="mailto:jmedor@proton.me" class="connect-row">
+          <span class="connect-label">Email</span>
+          <span class="connect-val">jmedor@proton.me ↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/jonathan-medor" target="_blank" rel="noopener noreferrer" class="connect-row">
+          <span class="connect-label">LinkedIn</span>
+          <span class="connect-val">linkedin.com/in/jonathan-medor ↗</span>
+        </a>
+        <a href="https://github.com/jonathanmedor" target="_blank" rel="noopener noreferrer" class="connect-row">
+          <span class="connect-label">GitHub</span>
+          <span class="connect-val">github.com/jonathanmedor ↗</span>
+        </a>
+        <a href="https://github.com/ThoroFair" target="_blank" rel="noopener noreferrer" class="connect-row">
+          <span class="connect-label">Organization</span>
+          <span class="connect-val">github.com/ThoroFair ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Jonathan Médor · New York, NY</span>
+      <span>Minimal · Zero-Dependency · GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
