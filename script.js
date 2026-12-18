@@ -66,61 +66,22 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* 4. Kinetic Octagonal Fibonacci Mechanism (Moving Parts + Scroll Velocity) */
-  const kineticFrame = document.getElementById("kineticFrame");
-  const rings = document.querySelectorAll("#octMechanism .ring");
+  /* 4. Subtle 3D Tilt Parallax on Hero Portrait Frame */
+  const portraitFrame = document.getElementById("portraitFrame");
 
-  if (!prefersReducedMotion && rings.length > 0) {
-    let lastScrollY = window.scrollY;
-    let scrollBoost = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    const angles = Array.from(rings).map(() => 0);
-    const speeds = Array.from(rings).map((r) => parseFloat(r.dataset.speed || "0.3"));
+  if (!prefersReducedMotion && portraitFrame) {
+    portraitFrame.addEventListener("pointermove", (e) => {
+      const rect = portraitFrame.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const rotY = (x * 7).toFixed(2);
+      const rotX = (-y * 7).toFixed(2);
+      portraitFrame.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    });
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        const currentY = window.scrollY;
-        const delta = Math.abs(currentY - lastScrollY);
-        lastScrollY = currentY;
-        scrollBoost = Math.min(scrollBoost + delta * 0.045, 5.5);
-      },
-      { passive: true }
-    );
-
-    if (kineticFrame) {
-      kineticFrame.addEventListener("pointermove", (e) => {
-        const rect = kineticFrame.getBoundingClientRect();
-        pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
-        pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
-      });
-      kineticFrame.addEventListener("pointerleave", () => {
-        pointerX = 0;
-        pointerY = 0;
-      });
-    }
-
-    const tick = () => {
-      scrollBoost *= 0.93;
-      const multiplier = 1 + scrollBoost;
-
-      if (kineticFrame) {
-        kineticFrame.classList.toggle("in-motion", scrollBoost > 1.2);
-      }
-
-      rings.forEach((ring, i) => {
-        angles[i] = (angles[i] + speeds[i] * 0.18 * multiplier) % 360;
-        const parallaxFactor = (i + 1) * 0.22;
-        const tx = (pointerX * parallaxFactor).toFixed(2);
-        const ty = (pointerY * parallaxFactor).toFixed(2);
-        ring.style.transform = `translate(${tx}px, ${ty}px) rotate(${angles[i].toFixed(2)}deg)`;
-      });
-
-      requestAnimationFrame(tick);
-    };
-
-    requestAnimationFrame(tick);
+    portraitFrame.addEventListener("pointerleave", () => {
+      portraitFrame.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+    });
   }
 
   /* 5. Project Filter Tabs with Subtle Motion-Blur Transition */

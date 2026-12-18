@@ -16,8 +16,10 @@ Built around Jonathan's mindset, operating intangibles, selected open-source sec
 | --- | --- |
 | `index.html` | Semantic single-page layout (Hero, Intangibles, Selected Work, ThoroFair, Off the Clock, Connect) |
 | `styles.css` | Fibonacci spacing scale, Rule-of-Thirds grids, octagon clip-paths, bokeh gradients, theme tokens |
-| `script.js` | Kinetic octagonal ring physics, scroll-reveal motion blur, project filters, theme toggle |
-| `favicon.svg` | Custom geometric octagonal `JM` monogram |
+| `script.js` | Portrait parallax tilt, scroll-reveal motion blur, project filters, theme toggle |
+| `assets/portrait.jpg` | Studio portrait featured in the hero viewfinder frame |
+| `assets/thorofair-logo.jpg` | ThoroFair logo banner |
+| `assets/j-crest.png` | J Crest site favicon and header brand icon |
 | `.nojekyll` | Disables Jekyll processing on GitHub Pages for fast static delivery |
 
 ## Local Preview
