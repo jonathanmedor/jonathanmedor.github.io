@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Jonathan Médor — Minimalist Geometric & Kinetic Design System
-   Vocabulary: Octagons · Gradients · Patterns · Bokeh · Rule of 3rds ·
-               Fibonacci Sequence · Motion Blur · Moving Parts
+   Jonathan Médor — Minimalist Geometric & Editorial Design System
+   Vocabulary: Circles · Gradients · Patterns · Bokeh · Rule of 3rds ·
+               Fibonacci Spacing · Clean Motion
    ========================================================================== */
 
 :root {
@@ -20,8 +20,8 @@
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Octagon clip-path utility */
-  --clip-oct: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  /* Circle shape token */
+  --radius-circle: 50%;
 
   /* Dark Theme (Default) */
   --bg: #090b10;
@@ -224,9 +224,9 @@ code {
   height: 38px;
   display: grid;
   place-items: center;
-  padding: 3px;
+  padding: 4px;
   background: #f4f5f7;
-  clip-path: var(--clip-oct);
+  border-radius: var(--radius-circle);
   box-shadow: 0 0 0 1px var(--border-strong);
   transition: transform 500ms var(--ease-out-expo);
 }
@@ -293,7 +293,7 @@ code {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   color: var(--text-primary);
-  clip-path: var(--clip-oct);
+  border-radius: var(--radius-circle);
   cursor: pointer;
   font-size: 0.9rem;
   transition: transform var(--dur-fast) ease, background var(--dur-fast) ease;
@@ -425,7 +425,7 @@ h2 {
   width: 7px;
   height: 7px;
   background: var(--accent);
-  clip-path: var(--clip-oct);
+  border-radius: var(--radius-circle);
   box-shadow: 0 0 12px var(--accent);
 }
 
@@ -646,7 +646,8 @@ h2 {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  clip-path: var(--clip-oct);
+  border-radius: var(--radius-circle);
+  border: 1px solid var(--border-strong);
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent-2) 22%, transparent));
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -695,6 +696,168 @@ h2 {
   font-size: 0.76rem;
   line-height: 1.7;
   color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Section 2: Resume (Experience Timeline & Certifications)
+   ========================================================================== */
+
+.certs-block {
+  margin-top: var(--fib-34);
+  padding-top: var(--fib-21);
+  border-top: 1px solid var(--border);
+}
+
+.certs-heading {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 var(--fib-13);
+}
+
+.certs-heading:not(:first-child) {
+  margin-top: var(--fib-21);
+}
+
+.cert-list,
+.edu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--fib-13);
+}
+
+.cert-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cert-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  flex-shrink: 0;
+  border-radius: var(--radius-circle);
+  background: var(--accent);
+}
+
+.cert-list strong,
+.edu-list strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cert-list span:not(.cert-dot),
+.edu-list span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.company-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--fib-8) var(--fib-21);
+  padding-bottom: var(--fib-21);
+  margin-bottom: var(--fib-21);
+  border-bottom: 1px solid var(--border);
+}
+
+.company-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.company-header h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.company-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: var(--fib-21);
+  padding-left: var(--fib-21);
+  border-left: 1px solid var(--border-strong);
+}
+
+.role-card {
+  position: relative;
+  padding: var(--fib-21) var(--fib-34);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-expo), background-color var(--dur-fast) ease;
+}
+
+.role-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.timeline-node {
+  position: absolute;
+  left: calc(-1 * var(--fib-21) - 6px);
+  top: 28px;
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-circle);
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
+.role-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--fib-8) var(--fib-13);
+  margin-bottom: var(--fib-13);
+}
+
+.role-head h4 {
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.role-dates {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+}
+
+.role-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+
+.role-bullets li::marker {
+  color: var(--accent);
 }
 
 /* ==========================================================================
