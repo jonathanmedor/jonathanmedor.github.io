@@ -25,8 +25,9 @@
 
   /* Dark Theme (Default) */
   --bg: #090b10;
-  --bg-elevated: rgba(17, 20, 29, 0.72);
-  --bg-card-hover: rgba(24, 29, 42, 0.86);
+  --bg-elevated: #11141d;
+  --bg-card-hover: #171c28;
+  --header-bg: rgba(9, 11, 16, 0.94);
   --border: rgba(255, 255, 255, 0.085);
   --border-strong: rgba(255, 255, 255, 0.18);
   --text-primary: #f2f4f8;
@@ -52,8 +53,9 @@
 
 [data-theme="light"] {
   --bg: #f6f5f1;
-  --bg-elevated: rgba(255, 255, 255, 0.78);
-  --bg-card-hover: rgba(255, 255, 255, 0.96);
+  --bg-elevated: #ffffff;
+  --bg-card-hover: #fcfcfa;
+  --header-bg: rgba(246, 245, 241, 0.94);
   --border: rgba(18, 22, 31, 0.09);
   --border-strong: rgba(18, 22, 31, 0.22);
   --text-primary: #12161f;
@@ -124,6 +126,7 @@ code {
   pointer-events: none;
   z-index: -1;
   overflow: hidden;
+  contain: strict;
 }
 
 .pattern-grid {
@@ -134,58 +137,37 @@ code {
     radial-gradient(var(--pattern-color) 1px, transparent 1px);
   background-size: 34px 34px;
   background-position: 0 0, 17px 17px;
-  mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 92%);
-  -webkit-mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 92%);
 }
 
+/* Pure radial-gradient bokeh: soft depth-of-field look with ZERO blur filter cost */
 .bokeh {
   position: absolute;
   border-radius: 50%;
-  filter: blur(89px);
   opacity: var(--bokeh-opacity);
-  will-change: transform;
 }
 
 .bokeh-1 {
-  width: 520px;
-  height: 520px;
-  top: -120px;
-  right: 6%;
-  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
-  animation: bokehDriftA 26s ease-in-out infinite alternate;
+  width: 760px;
+  height: 760px;
+  top: -240px;
+  right: -60px;
+  background: radial-gradient(circle, var(--accent) 0%, color-mix(in srgb, var(--accent) 35%, transparent) 38%, transparent 70%);
 }
 
 .bokeh-2 {
-  width: 460px;
-  height: 460px;
-  top: 38%;
-  left: -140px;
-  background: radial-gradient(circle, var(--accent-2) 0%, transparent 70%);
-  animation: bokehDriftB 32s ease-in-out infinite alternate;
+  width: 680px;
+  height: 680px;
+  top: 32%;
+  left: -240px;
+  background: radial-gradient(circle, var(--accent-2) 0%, color-mix(in srgb, var(--accent-2) 32%, transparent) 38%, transparent 70%);
 }
 
 .bokeh-3 {
-  width: 380px;
-  height: 380px;
-  bottom: -100px;
-  right: 22%;
-  background: radial-gradient(circle, var(--accent-3) 0%, transparent 70%);
-  animation: bokehDriftC 29s ease-in-out infinite alternate;
-}
-
-@keyframes bokehDriftA {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-55px, 34px, 0) scale(1.12); }
-}
-
-@keyframes bokehDriftB {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(55px, -34px, 0) scale(1.08); }
-}
-
-@keyframes bokehDriftC {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-34px, -55px, 0) scale(1.15); }
+  width: 600px;
+  height: 600px;
+  bottom: -200px;
+  right: 12%;
+  background: radial-gradient(circle, var(--accent-3) 0%, color-mix(in srgb, var(--accent-3) 30%, transparent) 38%, transparent 70%);
 }
 
 /* Subtle Rule-of-Thirds Vertical Guides */
@@ -215,9 +197,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--border);
 }
 
@@ -355,8 +335,7 @@ code {
   position: fixed;
   top: 68px;
   inset-inline: 0;
-  background: color-mix(in srgb, var(--bg) 96%, transparent);
-  backdrop-filter: blur(18px);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   padding: var(--fib-21) 5vw var(--fib-34);
   flex-direction: column;
@@ -556,11 +535,9 @@ h2 {
   padding: var(--fib-13) var(--fib-13) var(--fib-34);
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: linear-gradient(155deg, var(--bg-elevated), color-mix(in srgb, var(--accent) 5%, transparent));
-  backdrop-filter: blur(10px);
+  background: var(--bg-elevated);
   box-shadow: var(--shadow-soft);
-  transform-style: preserve-3d;
-  transition: transform 350ms var(--ease-out-expo), border-color var(--dur-fast) ease;
+  transition: transform 280ms var(--ease-out-expo), border-color var(--dur-fast) ease;
 }
 
 .portrait-frame:hover {
@@ -647,8 +624,7 @@ h2 {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 10px;
-  backdrop-filter: blur(10px);
-  transition: border-color var(--dur-fast) ease, transform var(--dur-med) var(--ease-out-expo), background var(--dur-fast) ease;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-expo), background-color var(--dur-fast) ease;
 }
 
 .principle-card:hover {
@@ -767,12 +743,11 @@ h2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--fib-21);
-  transition: filter 220ms ease, opacity 220ms ease;
+  transition: opacity 160ms ease;
 }
 
 .projects-grid.filtering {
-  filter: blur(4px);
-  opacity: 0.72;
+  opacity: 0.55;
 }
 
 .project-card {
@@ -780,11 +755,10 @@ h2 {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 10px;
-  backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
   gap: var(--fib-13);
-  transition: border-color var(--dur-fast) ease, transform var(--dur-med) var(--ease-out-expo), background var(--dur-fast) ease;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-expo), background-color var(--dur-fast) ease;
 }
 
 .project-card:hover {
@@ -1054,22 +1028,19 @@ h2 {
 }
 
 /* ==========================================================================
-   Scroll Reveal with Subtle Motion Blur
+   Scroll Reveal (Compositor-Only: Opacity + Transform for 60fps+)
    ========================================================================== */
 
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  filter: blur(5px);
-  transition: opacity var(--dur-slow) var(--ease-out-expo),
-              transform var(--dur-slow) var(--ease-out-expo),
-              filter var(--dur-slow) var(--ease-out-expo);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 480ms var(--ease-out-expo),
+              transform 480ms var(--ease-out-expo);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
-  filter: blur(0);
+  transform: translate3d(0, 0, 0);
 }
 
 /* ==========================================================================

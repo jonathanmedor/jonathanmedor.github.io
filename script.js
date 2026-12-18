@@ -66,21 +66,36 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* 4. Subtle 3D Tilt Parallax on Hero Portrait Frame */
+  /* 4. Lightweight 3D Tilt Parallax on Hero Portrait Frame (rAF-throttled) */
   const portraitFrame = document.getElementById("portraitFrame");
 
   if (!prefersReducedMotion && portraitFrame) {
+    let rect = null;
+    let rafId = null;
+
+    portraitFrame.addEventListener("pointerenter", () => {
+      rect = portraitFrame.getBoundingClientRect();
+    });
+
     portraitFrame.addEventListener("pointermove", (e) => {
-      const rect = portraitFrame.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      const rotY = (x * 7).toFixed(2);
-      const rotX = (-y * 7).toFixed(2);
-      portraitFrame.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      if (!rect || rafId) return;
+      const clientX = e.clientX;
+      const clientY = e.clientY;
+      rafId = requestAnimationFrame(() => {
+        const x = (clientX - rect.left) / rect.width - 0.5;
+        const y = (clientY - rect.top) / rect.height - 0.5;
+        portraitFrame.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+        rafId = null;
+      });
     });
 
     portraitFrame.addEventListener("pointerleave", () => {
-      portraitFrame.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+      rect = null;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      portraitFrame.style.transform = "";
     });
   }
 
