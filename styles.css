@@ -224,10 +224,8 @@ code {
   height: 38px;
   display: grid;
   place-items: center;
-  padding: 4px;
-  background: #f4f5f7;
   border-radius: var(--radius-circle);
-  box-shadow: 0 0 0 1px var(--border-strong);
+  overflow: hidden;
   transition: transform 500ms var(--ease-out-expo);
 }
 
