@@ -7,7 +7,7 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 1. Theme Toggle (Dark Default + LocalStorage Persistence) */
+  /* 1. Theme Toggle (Light Default + LocalStorage Persistence) */
   const htmlEl = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
   const savedTheme = localStorage.getItem("jm-theme");
@@ -18,8 +18,8 @@
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      const current = htmlEl.getAttribute("data-theme") === "light" ? "light" : "dark";
-      const next = current === "dark" ? "light" : "dark";
+      const current = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "light" ? "dark" : "light";
       htmlEl.setAttribute("data-theme", next);
       localStorage.setItem("jm-theme", next);
     });
@@ -47,7 +47,7 @@
     });
   }
 
-  /* 3. Scroll Reveal with Motion-Blur Ease-In */
+  /* 3. Scroll Reveal (Compositor-Only Opacity + Transform) */
   const revealEls = document.querySelectorAll(".reveal");
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -99,7 +99,7 @@
     });
   }
 
-  /* 5. Project Filter Tabs with Subtle Motion-Blur Transition */
+  /* 5. Project Filter Tabs with Subtle Opacity Transition */
   const filterBtns = document.querySelectorAll(".filter-btn");
   const projectsGrid = document.getElementById("projectsGrid");
   const projectCards = document.querySelectorAll(".project-card");

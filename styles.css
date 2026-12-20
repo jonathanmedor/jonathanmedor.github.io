@@ -23,35 +23,7 @@
   /* Circle shape token */
   --radius-circle: 50%;
 
-  /* Dark Theme (Default) */
-  --bg: #090b10;
-  --bg-elevated: #11141d;
-  --bg-card-hover: #171c28;
-  --header-bg: rgba(9, 11, 16, 0.94);
-  --border: rgba(255, 255, 255, 0.085);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --text-primary: #f2f4f8;
-  --text-secondary: #a2abb8;
-  --text-muted: #6c7584;
-
-  /* Subtle Analogue Bokeh & Gradient Accents */
-  --accent: #5eead4;     /* Soft cyan-teal */
-  --accent-2: #818cf8;   /* Indigo dusk */
-  --accent-3: #f5b971;   /* Warm amber film highlight */
-
-  --bokeh-opacity: 0.16;
-  --pattern-color: rgba(255, 255, 255, 0.035);
-  --guide-color: rgba(255, 255, 255, 0.028);
-  --shadow-soft: 0 21px 55px -21px rgba(0, 0, 0, 0.65);
-
-  /* Motion */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 220ms;
-  --dur-med: 550ms;
-  --dur-slow: 890ms;
-}
-
-[data-theme="light"] {
+  /* Light Theme (Default) */
   --bg: #f6f5f1;
   --bg-elevated: #ffffff;
   --bg-card-hover: #fcfcfa;
@@ -62,14 +34,42 @@
   --text-secondary: #4a5363;
   --text-muted: #768091;
 
-  --accent: #0f766e;
-  --accent-2: #4f46e5;
-  --accent-3: #b45309;
+  /* Subtle Analogue Bokeh & Gradient Accents */
+  --accent: #0f766e;     /* Deep cyan-teal */
+  --accent-2: #4f46e5;   /* Indigo dusk */
+  --accent-3: #b45309;   /* Warm amber film highlight */
 
   --bokeh-opacity: 0.14;
   --pattern-color: rgba(18, 22, 31, 0.045);
   --guide-color: rgba(18, 22, 31, 0.035);
   --shadow-soft: 0 21px 55px -21px rgba(18, 22, 31, 0.12);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 220ms;
+  --dur-med: 550ms;
+  --dur-slow: 890ms;
+}
+
+[data-theme="dark"] {
+  --bg: #090b10;
+  --bg-elevated: #11141d;
+  --bg-card-hover: #171c28;
+  --header-bg: rgba(9, 11, 16, 0.94);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text-primary: #f2f4f8;
+  --text-secondary: #a2abb8;
+  --text-muted: #6c7584;
+
+  --accent: #5eead4;     /* Soft cyan-teal */
+  --accent-2: #818cf8;   /* Indigo dusk */
+  --accent-3: #f5b971;   /* Warm amber film highlight */
+
+  --bokeh-opacity: 0.16;
+  --pattern-color: rgba(255, 255, 255, 0.035);
+  --guide-color: rgba(255, 255, 255, 0.028);
+  --shadow-soft: 0 21px 55px -21px rgba(0, 0, 0, 0.65);
 }
 
 /* Reset & Base */
@@ -393,7 +393,7 @@ h2 {
 }
 
 /* ==========================================================================
-   Hero Section (Rule of Thirds: 2fr Copy / 1fr Kinetic Mechanism)
+   Hero Section (Rule of Thirds: 2fr Copy / 1fr Portrait Viewfinder)
    ========================================================================== */
 
 .hero {
@@ -859,7 +859,7 @@ h2 {
 }
 
 /* ==========================================================================
-   Section 2: Selected Work
+   Section 3: Selected Work
    ========================================================================== */
 
 .section-header-row {
@@ -990,7 +990,7 @@ h2 {
 }
 
 /* ==========================================================================
-   Section 3: ThoroFair Venture Umbrella
+   Section 4: ThoroFair Venture Umbrella
    ========================================================================== */
 
 .thorofair-card {
@@ -1067,7 +1067,7 @@ h2 {
 }
 
 /* ==========================================================================
-   Section 4: Off the Clock (Deliberately Compact — <=15% Content Cap)
+   Section 5: Off the Clock (Deliberately Compact — <=15% Content Cap)
    ========================================================================== */
 
 .influences-wrap {
