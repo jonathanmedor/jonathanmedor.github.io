@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="darkreader-lock" />
   <title>Jonathan Médor — Cybersecurity, GRC &amp; Systems Thinking</title>
   <meta name="description" content="Jonathan Médor — IT Systems &amp; Network Specialist, Cybersecurity Analyst, and GRC Practitioner based in New York. Breaking complex systems down for what they are." />
   <meta property="og:title" content="Jonathan Médor — Cybersecurity, GRC &amp; Systems Thinking" />
@@ -17,6 +19,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash before stylesheet paints -->
+  <script>
+    (function () {
+      var saved = null;
+      try {
+        saved = localStorage.getItem("jm-theme");
+      } catch (e) {}
+      var theme = (saved === "light" || saved === "dark")
+        ? saved
+        : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 
   <link rel="stylesheet" href="styles.css" />
 </head>

@@ -19,7 +19,7 @@ Built around Jonathan's mindset and operating intangibles, a 13+ year career res
 - **Zero Dependencies / No Build Step:** Pure semantic HTML5, modern CSS3, and vanilla JavaScript—served directly from GitHub Pages (with `.nojekyll`). Uses `Space Grotesk`, `Instrument Serif`, `Inter`, and `JetBrains Mono` via Google Fonts with clean system fallbacks.
 - **Visual Vocabulary:** Minimalist editorial foundation shaped by **circles** (`--radius-circle: 50%` badges, timeline nodes, and circular J Crest branding), **Fibonacci spacing** (`5, 8, 13, 21, 34, 55, 89` px), **Rule-of-Thirds** structural proportions (`2:1` / `1:2` / `1:1:1`) with subtle vertical guides, a **studio portrait viewfinder**, pure **radial-gradient bokeh** orbs, and a subtle **dot-grid** background pattern.
 - **Performance & Motion:** Optimized for smooth 60fps+ rendering with zero CSS `filter: blur()` or `backdrop-filter` overhead—using a `contain: strict` ambient layer, compositor-only (`opacity` + `translate3d`) scroll reveals, `requestAnimationFrame`-throttled portrait tilt parallax, `IntersectionObserver` scroll-spy navigation, and full `prefers-reduced-motion` support.
-- **Light & Dark Themes:** Warm-stone minimalist light default (`#f6f5f1`) with a deep obsidian dark mode (`#090b10`) toggle persisted in `localStorage` (`jm-theme`).
+- **Light & Dark Themes:** Warm-stone minimalist light default (`#f6f5f1`) that automatically serves the native deep obsidian dark mode (`#090b10`) when a visitor's OS/browser prefers dark (`prefers-color-scheme: dark`), with a manual toggle persisted in `localStorage` (`jm-theme`). Includes `<meta name="color-scheme" content="light dark">`, `<meta name="darkreader-lock">`, and a defensive Dark Reader fallback for gradient headline text so browser extensions never clash with the native palettes.
 
 ## Repository Contents
 
@@ -27,7 +27,7 @@ Built around Jonathan's mindset and operating intangibles, a 13+ year career res
 | --- | --- |
 | `index.html` | Semantic single-page layout (Hero, The Intangibles, Resume, Selected Work, ThoroFair, Off the Clock, Connect) |
 | `styles.css` | Fibonacci spacing scale, Rule-of-Thirds grids, circular shape tokens, pure radial-gradient bokeh, Resume timeline & certification styles, light/dark theme tokens, and compositor-only scroll reveals |
-| `script.js` | Light/dark theme toggle (`localStorage`), mobile navigation drawer, `IntersectionObserver` scroll reveals and active nav highlighting, rAF-throttled portrait 3D tilt, and project category filters |
+| `script.js` | Light/dark theme toggle (`prefers-color-scheme` auto-detect + `localStorage` persistence), mobile navigation drawer, `IntersectionObserver` scroll reveals and active nav highlighting, rAF-throttled portrait 3D tilt, and project category filters |
 | `assets/portrait.jpg` | Studio portrait featured in the hero viewfinder frame |
 | `assets/thorofair-logo.jpg` | ThoroFair logo banner |
 | `assets/j-crest.png` | Seamlessly circular-cropped J Crest PNG used as the site favicon, Apple touch icon, and header brand emblem (cache-busted via `?v=2`) |

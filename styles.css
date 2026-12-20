@@ -24,6 +24,7 @@
   --radius-circle: 50%;
 
   /* Light Theme (Default) */
+  color-scheme: light;
   --bg: #f6f5f1;
   --bg-elevated: #ffffff;
   --bg-card-hover: #fcfcfa;
@@ -52,6 +53,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #090b10;
   --bg-elevated: #11141d;
   --bg-card-hover: #171c28;
@@ -447,6 +449,15 @@ h2 {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Defensive fallback if Dark Reader is forced on: replace clipped gradient with solid readable text */
+html[data-darkreader-scheme="dark"] .serif-italic {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--accent);
+  -webkit-text-fill-color: currentColor;
 }
 
 .signature-line {

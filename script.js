@@ -7,13 +7,33 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 1. Theme Toggle (Light Default + LocalStorage Persistence) */
+  /* 1. Theme Toggle (Light Default, System Dark Auto-Detect + LocalStorage Persistence) */
   const htmlEl = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
-  const savedTheme = localStorage.getItem("jm-theme");
+  const systemDarkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
-  if (savedTheme === "light" || savedTheme === "dark") {
+  const getSavedTheme = () => {
+    try {
+      const saved = localStorage.getItem("jm-theme");
+      return saved === "light" || saved === "dark" ? saved : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const savedTheme = getSavedTheme();
+  if (savedTheme) {
     htmlEl.setAttribute("data-theme", savedTheme);
+  } else if (systemDarkQuery && systemDarkQuery.matches) {
+    htmlEl.setAttribute("data-theme", "dark");
+  }
+
+  if (systemDarkQuery && systemDarkQuery.addEventListener) {
+    systemDarkQuery.addEventListener("change", (e) => {
+      if (!getSavedTheme()) {
+        htmlEl.setAttribute("data-theme", e.matches ? "dark" : "light");
+      }
+    });
   }
 
   if (themeToggle) {
@@ -21,7 +41,11 @@
       const current = htmlEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
       const next = current === "light" ? "dark" : "light";
       htmlEl.setAttribute("data-theme", next);
-      localStorage.setItem("jm-theme", next);
+      try {
+        localStorage.setItem("jm-theme", next);
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
     });
   }
 
