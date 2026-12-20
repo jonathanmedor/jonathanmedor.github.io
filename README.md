@@ -8,7 +8,7 @@ Built around Jonathan's mindset, operating intangibles, selected open-source sec
 
 - **Zero Dependencies / No Build Step:** Pure semantic HTML5, modern CSS3, and vanilla JavaScript—ready to serve directly from GitHub Pages.
 - **Visual Vocabulary:** Minimalist editorial foundation shaped by **octagons**, **Fibonacci spacing and concentric ring ratios** (`5, 8, 13, 21, 34, 55, 89`), **Rule-of-Thirds** structural proportions (`2:1` / `1:2` / `1:1:1`), soft analogue-inspired **bokeh gradients**, subtle **background patterns**, and kinetic **moving parts** with gentle **motion-blur** reveals (honoring `prefers-reduced-motion`).
-- **Dark & Light Themes:** Deep obsidian default with a warm-stone minimalist light mode toggle persisted in `localStorage`.
+- **Dark & Light Themes:** A warm-stone minimalist light default with a Deep obsidian dark mode toggle persisted in `localStorage`.
 
 ## Repository Contents
 
