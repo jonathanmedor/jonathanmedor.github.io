@@ -649,7 +649,7 @@ html[data-darkreader-scheme="dark"] .serif-italic {
   margin-bottom: var(--fib-13);
 }
 
-.oct-badge {
+.circle-badge {
   width: 30px;
   height: 30px;
   flex-shrink: 0;
@@ -1270,14 +1270,9 @@ html[data-darkreader-scheme="dark"] .serif-italic {
     scroll-behavior: auto;
   }
 
-  .bokeh {
-    animation: none;
-  }
-
   .reveal {
     opacity: 1;
     transform: none;
-    filter: none;
     transition: none;
   }
 }

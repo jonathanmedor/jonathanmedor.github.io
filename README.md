@@ -33,7 +33,6 @@ Built around Jonathan's mindset and operating intangibles, a 13+ year career res
 | `assets/j-crest.png` | Seamlessly circular-cropped J Crest PNG used as the site favicon, Apple touch icon, and header brand emblem (cache-busted via `?v=2`) |
 | `CNAME` | Custom domain configuration (`jonathanmedor.org`) for GitHub Pages |
 | `.nojekyll` | Disables Jekyll processing on GitHub Pages for fast static delivery |
-| `favicon.svg` | Legacy geometric octagonal `JM` monogram SVG (superseded by `assets/j-crest.png`) |
 | `LICENSE` | MIT License |
 
 ## Local Preview
